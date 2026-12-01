@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the Anechoic paper when using this repository."
+title: Anechoic
+type: software
+authors:
+  - given-names: Seungki
+    family-names: Hong
+  - given-names: Kyeongwon
+    family-names: Jeong
+  - given-names: Taekwang
+    family-names: Jang
+repository-code: https://github.com/skethz/Anechoic
+preferred-citation:
+  type: generic
+  title: "Anechoic: Onsager-Corrected Parallel Annealing for Sub-0.1 ms Dense Max-Cut on an FPGA"
+  authors:
+    - given-names: Seungki
+      family-names: Hong
+    - given-names: Kyeongwon
+      family-names: Jeong
+    - given-names: Taekwang
+      family-names: Jang
+  year: 2026
+  notes: "arXiv:2610.13368v2 [cs.AR]"
+  doi: 10.48550/arXiv.2610.13368
+  url: https://arxiv.org/abs/2610.13368v2

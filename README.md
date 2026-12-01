@@ -5,7 +5,7 @@ Official implementation of **Anechoic**, with the RTL engine for the AMD Alveo V
 By **Seungki Hong**, **Kyeongwon Jeong**, and **Taekwang Jang**<br>
 ETH Zurich and Yonsei University
 
-[![arXiv](https://img.shields.io/badge/arXiv-2610.13368-215CAF?logo=arxiv)](https://arxiv.org/abs/2610.13368)
+[![arXiv:2610.13368v2](https://img.shields.io/badge/arXiv-2610.13368v2-215CAF?logo=arxiv)](https://arxiv.org/abs/2610.13368v2)
 [![Code](https://img.shields.io/badge/Code-GitHub-215CAF?logo=github)](https://github.com/skethz/Anechoic)
 [![Results](https://img.shields.io/badge/Results-K2000_%7C_G--set-215CAF)](#results)
 
@@ -247,9 +247,10 @@ Per-trial records, spin states, and traces are not included because of their siz
       title={{Anechoic: Onsager-Corrected Parallel Annealing for Sub-0.1 ms Dense Max-Cut on an FPGA}},
       author={Seungki Hong and Kyeongwon Jeong and Taekwang Jang},
       year={2026},
-      eprint={2610.13368},
+      eprint={2610.13368v2},
       archivePrefix={arXiv},
       primaryClass={cs.AR},
-      url={https://arxiv.org/abs/2610.13368},
+      doi={10.48550/arXiv.2610.13368},
+      url={https://arxiv.org/abs/2610.13368v2},
 }
 ```
