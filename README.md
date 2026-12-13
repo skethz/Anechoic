@@ -1,6 +1,6 @@
-# Anechoic: Onsager-Corrected Parallel Annealing for Sub-0.1 ms Dense Max-Cut on an FPGA
+# [FPGA 2027] Anechoic: Onsager-Corrected Parallel Annealing for Sub-0.1 ms Dense Max-Cut on an FPGA
 
-Official implementation of **Anechoic**, with the RTL engine for the AMD Alveo V80, the bit-exact GPU kernel, the ASIC RTL, the golden models, the machine-checked proofs, and the summary data behind the paper.
+Official implementation of **Anechoic**, with the RTL engine for the AMD Alveo V80, the bit-exact GPU kernel, the ASIC RTL, the golden models, the machine-checked proofs, and the summary data behind the paper at the ACM/SIGDA International Symposium on Field Programmable Gate Arrays (FPGA ’27), DOI: [10.1145/3831584.3874744](https://doi.org/10.1145/3831584.3874744).
 
 By **Seungki Hong**, **Kyeongwon Jeong**, and **Taekwang Jang**<br>
 ETH Zurich and Yonsei University
