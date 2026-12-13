@@ -16,10 +16,10 @@ ETH Zurich and Yonsei University
 > **Abstract:** Ising machines solve combinatorial optimization problems by annealing a network of spins. On dense problems, where every spin couples to every other, the least expensive hardware step updates all spins at once: stochastic cellular automata (SCA) decide every spin in parallel and read couplings only for the spins that flip. Such synchronous updates, however, *create an echo: the previous state of each spin returns to it through its neighbors*. On K2000, the Max-Cut benchmark on a complete graph of 2,000 nodes, two-thirds of all flips undo a flip that the same spin made one step earlier. This paper presents *Anechoic*, an FPGA Ising machine that *subtracts this echo from every decision*. Dynamical mean-field theory identifies the echo as an Onsager reaction and gives the strength of its one-step part: *the number of spins whose flip probability lies strictly between 0 and 1, divided by twice the temperature*. The decision logic already flags these spins, so this Onsager correction costs one population count per step, and a temperature-scaled approximation needs no count. A hand-written RTL engine executes a dense 2,000-spin step in 18.1 cycles plus 0.14 cycles per flip, so every step and flip that the correction saves is saved time. In experiments, the counted and the temperature-scaled correction both find better K2000 cuts at every step budget than each of five published binary-spin algorithms run at its paper's settings. Twelve engines at 250 MHz on an AMD Alveo V80 reach a cut of at least 33,000 on K2000 with 99% probability in **0.05 ms, 5.2× faster than the fastest published hardware**, at 5.4 mJ per solution; with 2-bit couplings, the temperature-scaled form is also faster than uncorrected SCA on 49 of 51 sparse G-set graphs. On an NVIDIA GH200 GPU, the identical engine is 2.3× slower and needs 8.0× more energy per solution, though its 240 concurrent anneals give 2.3× higher throughput. As a GlobalFoundries 22 nm ASIC routed at 1.25 GHz (typical corner), twelve engines would reach the target in about **10 µs, 26× faster than the fastest published hardware**, with 0.20 mJ of engine energy per solution.
 
 <p align="center">
-  <img src="figures/echo.png" width="980" alt="The echo of synchronous updates, its removal by Anechoic, and the share of flips that undo the previous step on K2000">
+  <img src="figures/echo.png" width="560" alt="Share of flips that undo the previous step on K2000: 67% on average for plain SCA with STATICA's 560-step schedule (TTS 0.231 ms on the V80) and 37% for Anechoic with 280 steps (TTS 0.050 ms)">
 </p>
 
-*The echo and its removal. (a) In synchronous SCA, the echo of a spin's state before a flip pushes the spin back. (b) Anechoic subtracts the echo from every decision. (c) Share of flips that undo the previous step on K2000 (engine model, 1,024 runs per schedule), with TTS measured on the V80.*
+*Flips undoing the previous step on K2000 (engine model, 1,024 runs per schedule; TTS measured on the V80).*
 
 ## 📑 Contents
 
@@ -88,15 +88,15 @@ outputs/test_ref_bias data/k2000/K2000.bin   # 16 of 16 checks passed
 # Baselines: self-test of the published-settings implementations.
 python research/fairness_audit_20261008/k2000_pub/pub_methods.py   # pub_methods selftest OK
 
-# Figure 1: regenerate the plot from the recorded echo statistics.
-python research/headline_echo_20261009/plot_headline.py outputs/figure1.pdf
+# Figure 2: regenerate the plot from the recorded echo statistics.
+python research/headline_echo_20261009/plot_headline.py outputs/figure2.pdf
 ```
 
 To check any table or figure, use the paper's name for it:
 
 ```bash
 python reproduce.py --list
-python reproduce.py table2 figure3
+python reproduce.py table2 figure4
 python reproduce.py all
 ```
 

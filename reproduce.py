@@ -2,7 +2,7 @@
 """Check the paper's tables and figures, one target at a time, using the paper's own names.
 
     python reproduce.py --list
-    python reproduce.py table2 figure3
+    python reproduce.py table2 figure4
     python reproduce.py all
     python reproduce.py table1 --long      # also builds the Lean proofs
 
@@ -117,48 +117,55 @@ def figure(name, script, pdf, status='REPLOT'):
 
 
 def figure1(a):
-    figure('Figure 1', 'research/headline_echo_20261009/plot_headline.py', 'figure1.pdf')
+    print('  A summary illustration. Its numbers are those of Figure 2 and Table 4.')
+    ok = (ROOT / 'figures/teaser.png').exists()
+    line('STORED' if ok else 'FAIL', 'Illustration present', '', '', 'figures/teaser.png')
 
 
 def figure2(a):
-    figure('Figure 2', 'research/dmft_sca_20261004/plot_theory_vs_sim_v2.py', 'figure2.pdf')
+    print('  The paper shows the right-hand panel of this plot.')
+    figure('Figure 2', 'research/headline_echo_20261009/plot_headline.py', 'figure2.pdf')
 
 
 def figure3(a):
-    figure('Figure 3', 'research/fairness_audit_20261008/k2000_pub/fig_A6_withTEC/plot_alg.py', 'figure3.pdf')
-    run('Baselines of Figure 3: self-test', [sys.executable, 'research/fairness_audit_20261008/k2000_pub/pub_methods.py'],
-        expect='selftest OK')
+    figure('Figure 3', 'research/dmft_sca_20261004/plot_theory_vs_sim_v2.py', 'figure3.pdf')
 
 
 def figure4(a):
+    figure('Figure 4', 'research/fairness_audit_20261008/k2000_pub/fig_A6_withTEC/plot_alg.py', 'figure4.pdf')
+    run('Baselines of Figure 4: self-test', [sys.executable, 'research/fairness_audit_20261008/k2000_pub/pub_methods.py'],
+        expect='selftest OK')
+
+
+def figure5(a):
     print('  A design diagram with no data. Its RTL is in fpga/v80_sca/src/v6/.')
     ok = any((ROOT / 'fpga/v80_sca/src/v6').glob('sca_core*.v'))
     line('STORED' if ok else 'FAIL', 'Engine RTL present', '', '', 'fpga/v80_sca/src/v6/')
 
 
-def figure5(a):
+def figure6(a):
     OUT.mkdir(exist_ok=True)
     stored = load(f'{ALG}/flips_profile_v2c.json')
     record = ROOT / ALG / 'flips_profile_v2c.json'
     before = record.read_text()
-    figure('Figure 5 (full simulation)', f'{ALG}/flips_profile_v2c.py', 'figure5.pdf', status='RERUN')
+    figure('Figure 6 (full simulation)', f'{ALG}/flips_profile_v2c.py', 'figure6.pdf', status='RERUN')
     now = record.read_text()
-    (OUT / 'figure5.json').write_text(now)
+    (OUT / 'figure6.json').write_text(now)
     record.write_text(before)
-    line('RERUN' if json.loads(now) == json.loads(before) else 'FAIL', 'Same values as the stored Figure 5 run', '', '',
-         'outputs/figure5.json')
+    line('RERUN' if json.loads(now) == json.loads(before) else 'FAIL', 'Same values as the stored Figure 6 run', '', '',
+         'outputs/figure6.json')
     # Keys in the stored file -> labels in the paper's Table 2.
     labels = {'X5': 'O1', 'O4': 'O2', 'T2': 'B1', 'P3': 'B3', 'B1': 'B2', 'S5': 'B5', 'S7': 'B7'}
     table2 = {r[0]: r for r in TABLE2}
     for key, lab in labels.items():
         if key in stored:
-            num('STORED', f'Figure 5 legend {lab}: p', table2[lab][3], stored[key]['p_board'], 2, 'flips_profile_v2c.json')
-            num('STORED', f'Figure 5 legend {lab}: t_r [ms]', table2[lab][4], stored[key]['t_round_board_ms'], 3)
-    num('DERIVED', 'Figure 5 cycle model: cycles per step', 18.1, 18.09, 1, 'cycles/step = 18.09 + 0.1424 flips')
-    num('DERIVED', 'Figure 5 cycle model: cycles per flip', 0.14, 0.1424, 2)
+            num('STORED', f'Figure 6 legend {lab}: p', table2[lab][3], stored[key]['p_board'], 2, 'flips_profile_v2c.json')
+            num('STORED', f'Figure 6 legend {lab}: t_r [ms]', table2[lab][4], stored[key]['t_round_board_ms'], 3)
+    num('DERIVED', 'Figure 6 cycle model: cycles per step', 18.1, 18.09, 1, 'cycles/step = 18.09 + 0.1424 flips')
+    num('DERIVED', 'Figure 6 cycle model: cycles per flip', 0.14, 0.1424, 2)
 
 
-def figure6(a):
+def figure7(a):
     print('  A layout image from the place-and-route tools; those tools and the kit are not redistributable.')
     ok = (ROOT / 'figures/asic-layout.png').exists()
     line('STORED' if ok else 'FAIL', 'Layout image present', '', '', 'figures/asic-layout.png')
@@ -361,12 +368,13 @@ def table9(a):
 
 
 TARGETS = {
-    'figure1': (figure1, 'The echo and its removal'),
-    'figure2': (figure2, 'Theory and simulation'),
-    'figure3': (figure3, 'Comparison at published settings'),
-    'figure4': (figure4, 'Engine architecture (diagram)'),
-    'figure5': (figure5, 'Flips per step'),
-    'figure6': (figure6, 'ASIC layout (image)'),
+    'figure1': (figure1, 'Anechoic at a glance (illustration)'),
+    'figure2': (figure2, 'Flips undoing the previous step'),
+    'figure3': (figure3, 'Theory and simulation'),
+    'figure4': (figure4, 'Comparison at published settings'),
+    'figure5': (figure5, 'Engine architecture (diagram)'),
+    'figure6': (figure6, 'Flips per step'),
+    'figure7': (figure7, 'ASIC layout (image)'),
     'table1': (table1, 'Machine-checked statements'),
     'table2': (table2, 'Measured TTS99 on the V80'),
     'table3': (table3, 'Design evolution'),

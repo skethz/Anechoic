@@ -1,6 +1,6 @@
 """Echo statistics for the headline figure: per-step flips and flips that undo the same spin's flip one step earlier,
 from the engine's float model (same update as flips_profile_v2.run), 1,024 runs per configuration on K2000.
-Used for Figure 1(c) of the paper; writes echo_stats.json next to this file."""
+Used for Figure 2 of the paper (panel (c) of plot_headline.py); writes echo_stats.json next to this file."""
 import json, sys
 from pathlib import Path
 import numpy as np

@@ -1,4 +1,5 @@
-"""Figure 1 of the paper (v3, 9 Oct 2026): (a) the echo of synchronous SCA, (b) Anechoic subtracts it, (c) its effect.
+"""Echo figure (draft v3, 9 Oct 2026): (a) the echo of synchronous SCA, (b) Anechoic subtracts it, (c) its effect.
+Panel (c) is Figure 2 of the paper (arXiv v3); (a) and (b) are drawn in Figure 1.
 v3: the echo path starts at the pre-flip state s_i(t-1) and returns in h_i(t) as c(t-1) s_i(t-1) (Eq. 5);
 echo shares exclude the first step, where no flip can be undone (same definition as Section 4.2: B5 67.1%, O1 37.3%).
 (c) uses the engine's float model on K2000 (1,024 runs per schedule, echo_stats.json); V80 values are from Table 2.
